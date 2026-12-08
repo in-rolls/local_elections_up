@@ -134,9 +134,28 @@ def normalized_elections(frame):
     return frame
 
 
+def load_block_aliases(root=paths.ROOT):
+    path = root / "data/manual/crosswalks/active/up_block_name_aliases.csv"
+    frame = pd.read_csv(path, dtype="string", keep_default_na=False)
+    frame = frame.loc[frame.status.eq("approved")].copy()
+    assert_unique(
+        frame,
+        ["district_name_canonical", "block_name_eng_raw"],
+        "Block name aliases",
+    )
+    return frame[
+        [
+            "district_name_canonical",
+            "block_name_eng_raw",
+            "block_name_eng_canonical",
+        ]
+    ]
+
+
 def build(root=paths.ROOT):
     directory = root / "data/build/release"
     output = directory / "linkage"
+    block_aliases = load_block_aliases(root)
     elections = normalized_elections(
         pd.read_parquet(directory / "gp/gp_head_election_records.parquet")
     )
@@ -202,14 +221,26 @@ def build(root=paths.ROOT):
                 [
                     "source_row_number",
                     "election_gp_key",
+                    "district_name_eng",
                     "reserved_woman",
                     "winner_woman",
                     "reserved_caste",
                 ]
-            ],
+            ].rename(columns={"district_name_eng": "district_name_canonical"}),
             on="source_row_number",
             validate="one_to_one",
         )
+        source = source.merge(
+            block_aliases,
+            left_on=["district_name_canonical", "block_name_eng"],
+            right_on=["district_name_canonical", "block_name_eng_raw"],
+            how="left",
+            validate="many_to_one",
+        )
+        source["block_name_canonical"] = source.block_name_eng_canonical.combine_first(
+            source.block_name_eng
+        ).astype("string")
+        source = source.drop(columns=["block_name_eng_raw", "block_name_eng_canonical"])
         source["key"] = source.election_gp_key
         source = source.drop(
             columns=[c for c in source if contact_field(c) or c.startswith("Unnamed:")]
@@ -221,6 +252,8 @@ def build(root=paths.ROOT):
         } | {
             "source_row_number": pa.int32(),
             "election_gp_key": pa.string(),
+            "district_name_canonical": pa.string(),
+            "block_name_canonical": pa.string(),
             "reserved_woman": pa.int8(),
             "winner_woman": pa.int8(),
             "reserved_caste": pa.string(),

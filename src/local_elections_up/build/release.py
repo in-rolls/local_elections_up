@@ -518,6 +518,19 @@ def verify_relationships(directory):
                     (left.eq(right) | (left.isna() & right.isna())).fillna(False).all(),
                     f"Panel field differs from GP records: {name}/{column}",
                 )
+            left_district = panel[f"district_name_canonical_{year}"].reset_index(
+                drop=True
+            )
+            right_district = aligned["district_name_eng"].reset_index(drop=True)
+            require(
+                (
+                    left_district.eq(right_district)
+                    | (left_district.isna() & right_district.isna())
+                )
+                .fillna(False)
+                .all(),
+                f"Panel canonical district differs from GP records: {name}/{year}",
+            )
         expected = lgd_anchor(panel, PANEL_YEARS[name])
         actual = bridge.loc[bridge.panel.eq(name)].reset_index(drop=True)
         for column in ("anchor_key", "source_panel_row", "english_key_ambiguous"):

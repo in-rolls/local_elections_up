@@ -60,6 +60,8 @@
   "lgd_gp_link_score": "Recorded similarity score for the linkage method, not a calibrated probability.",
   "name_override_used": "Whether a reviewed source-record-specific geographic name override was applied.",
   "district_name_alias_used": "Whether an approved district-name alias was applied.",
+  "district_name_canonical": "Canonical English district name after applying approved district-name aliases.",
+  "block_name_canonical": "Canonical English block name after applying approved cross-wave block-name aliases.",
   "block_xwalk_used": "Whether an approved block crosswalk was applied.",
   "block_name_alias_used": "Whether the reviewed block mapping changed the normalized block label.",
   "left_id": "Source-election record ID in the earlier wave of a geographic link.",

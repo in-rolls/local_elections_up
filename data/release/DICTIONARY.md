@@ -9210,9 +9210,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010.
 | `elected_sarpanch_name_eng_2005` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2005` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2005` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2005` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2005` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2005` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2005` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2005` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `original_filename_2010` | `string` | Original parsed document filename, retained for document/page provenance. |
 | `page_2010` | `int32` | Recorded page locator in the original parsed document. |
 | `order_2010` | `int32` | Source-specific field; interpret using its registered source. |
@@ -9246,9 +9248,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010.
 | `husband_spouse_name_eng_2010` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2010` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2010` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2010` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2010` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2010` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2010` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2010` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 
 ## linkage/gp_panel_2005_2010_2015_2021
 
@@ -9285,9 +9289,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010,
 | `elected_sarpanch_name_eng_2005` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2005` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2005` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2005` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2005` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2005` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2005` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2005` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `original_filename_2010` | `string` | Original parsed document filename, retained for document/page provenance. |
 | `page_2010` | `int32` | Recorded page locator in the original parsed document. |
 | `order_2010` | `int32` | Source-specific field; interpret using its registered source. |
@@ -9321,9 +9327,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010,
 | `husband_spouse_name_eng_2010` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2010` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2010` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2010` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2010` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2010` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2010` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2010` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `block_2015` | `string` | Source-specific field; interpret using its registered source. |
 | `gp_2015` | `string` | Source-specific field; interpret using its registered source. |
 | `reserved_raw_2015` | `string` | Original source seat-reservation label before normalization. |
@@ -9350,9 +9358,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010,
 | `husband_spouse_name_eng_2015` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2015` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2015` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2015` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2015` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2015` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2015` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2015` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `district_name_2021` | `string` | Source-specific field; interpret using its registered source. |
 | `block_name_2021` | `string` | Source-specific field; interpret using its registered source. |
 | `gp_2021` | `string` | Source-specific field; interpret using its registered source. |
@@ -9381,9 +9391,11 @@ one linked source-record pair or four-election history. Key: key_2005, key_2010,
 | `husband_spouse_name_eng_2021` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2021` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2021` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2021` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2021` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2021` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2021` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2021` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 
 ## linkage/gp_panel_2010_2015
 
@@ -9426,9 +9438,11 @@ one linked source-record pair or four-election history. Key: key_2010, key_2015.
 | `husband_spouse_name_eng_2010` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2010` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2010` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2010` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2010` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2010` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2010` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2010` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `block_2015` | `string` | Source-specific field; interpret using its registered source. |
 | `gp_2015` | `string` | Source-specific field; interpret using its registered source. |
 | `reserved_raw_2015` | `string` | Original source seat-reservation label before normalization. |
@@ -9455,9 +9469,11 @@ one linked source-record pair or four-election history. Key: key_2010, key_2015.
 | `husband_spouse_name_eng_2015` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2015` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2015` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2015` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2015` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2015` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2015` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2015` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 
 ## linkage/gp_panel_2015_2021
 
@@ -9493,9 +9509,11 @@ one linked source-record pair or four-election history. Key: key_2015, key_2021.
 | `husband_spouse_name_eng_2015` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2015` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2015` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2015` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2015` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2015` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2015` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2015` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 | `district_name_2021` | `string` | Source-specific field; interpret using its registered source. |
 | `block_name_2021` | `string` | Source-specific field; interpret using its registered source. |
 | `gp_2021` | `string` | Source-specific field; interpret using its registered source. |
@@ -9524,9 +9542,11 @@ one linked source-record pair or four-election history. Key: key_2015, key_2021.
 | `husband_spouse_name_eng_2021` | `string` | English transliteration or reviewed label; source text is retained. |
 | `source_row_number_2021` | `int32` | One-based original source-table row before filtering winner markers. |
 | `election_gp_key_2021` | `string` | Immutable source-election record key. Historical keys use source row ordinals; 2021 uses publisher candidate IDs. |
+| `district_name_canonical_2021` | `string` | Canonical English district name after applying approved district-name aliases. |
 | `reserved_woman_2021` | `int8` | 1 for a women-reserved seat, 0 for a known non-women-reserved seat, null if unknown. |
 | `winner_woman_2021` | `int8` | 1 for a source-reported female winner, 0 for male, null for missing sex or a conflicting winner claim. |
 | `reserved_caste_2021` | `string` | general, obc, sc, st, or unknown seat reservation. Unknown is not general/unreserved. |
+| `block_name_canonical_2021` | `string` | Canonical English block name after applying approved cross-wave block-name aliases. |
 
 ## linkage/weaver_20250302_wide
 

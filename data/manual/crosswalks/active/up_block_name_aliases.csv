@@ -1,0 +1,14 @@
+district_name_canonical,block_name_eng_raw,block_name_eng_canonical,status,reviewer,reviewed_at,notes
+Banda,Barokhar Khurd,Badokhar Khurd,approved,manual-group-review,2026-12-07,Cross-wave spelling harmonization
+Bulandshahr,B. B. Nagar,BB.Nagar,approved,manual-group-review,2026-12-07,Cross-wave punctuation harmonization
+Chitrakoot,Karvi ( Chitrakut ),Karvi(Chitrakoot),approved,manual-group-review,2026-12-07,Cross-wave spelling and spacing harmonization
+Chitrakoot,Karwi (Chitrakoot),Karvi(Chitrakoot),approved,manual-group-review,2026-12-07,Cross-wave spelling and spacing harmonization
+Etawah,Badh. Pura,Badh.pura,approved,manual-group-review,2026-12-07,Cross-wave spacing and casing harmonization
+Kheri,Gola ( Kumbhi ),Gola(Kumbhi),approved,manual-group-review,2026-12-07,Cross-wave spacing harmonization
+Kheri,Gola (Kumbhi),Gola(Kumbhi),approved,manual-group-review,2026-12-07,Cross-wave spacing harmonization
+Lalitpur,Madawara,Maraawara,approved,manual-group-review,2026-12-07,Cross-wave spelling harmonization
+Mirzapur,Kon ( Cheelha ),Kon (Cheelha),approved,manual-group-review,2026-12-07,Cross-wave spacing harmonization
+Moradabad,Dingerpur (Kunderki),Dingarpur(Kundarki),approved,manual-group-review,2026-12-07,Cross-wave spelling and spacing harmonization
+Moradabad,Dingarpur (Kundarki),Dingarpur(Kundarki),approved,manual-group-review,2026-12-07,Cross-wave spacing harmonization
+Pilibhit,Lalauri kheda,Lalauri Kheda,approved,manual-group-review,2026-12-07,Cross-wave casing harmonization
+Prayagraj,Kaurihaar,Kaudihar,approved,manual-group-review,2026-12-07,Cross-wave spelling harmonization

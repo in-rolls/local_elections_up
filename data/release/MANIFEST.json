@@ -2,7 +2,7 @@
   "schema_version": 3,
   "release": "v3.1",
   "layout": "One folder per election cycle holds that election's source tables; linkage/ holds cross-election links and harmonized records derived from them.",
-  "code_revision": "5d22f57d831e605f088bbe296344cf72877349b0",
+  "code_revision": "05209a52b48d0726c00450bc94d6079cfddbf4ed",
   "source_registry_sha256": "a6abbdb8880aa4aaffe4f2fd607247f3207640024f836edeffdcd49732ebd78f",
   "input_registries_sha256": {
     "office_sources.json": "a6abbdb8880aa4aaffe4f2fd607247f3207640024f836edeffdcd49732ebd78f",
@@ -1145,15 +1145,15 @@
     "src/local_elections_up/acquire/harvest_sec_wayback_pdfs.py": "d4024c3269a13b278d6b71b81f50def7b004cd4c8171f668a87947f1b2b2b7ae",
     "src/local_elections_up/build/__init__.py": "c84a9bfafd1b4345edafd166a50024c827c71bd54d5a0346ac1cbef142e2c40a",
     "src/local_elections_up/build/common.py": "dfc0f2fb5ed5071072c04ef2678ad2dda4374f099505a84b38bbceece0687a57",
-    "src/local_elections_up/build/fetch_log.py": "15c4ea0568d69f4e251535cb6aa26be6174e6ac029250bc1914a9f53c7d096d2",
+    "src/local_elections_up/build/fetch_log.py": "5549ece2ce9c3539ff7918702a04b0f5c4ae11ff28cbdef557a40770f2e4000f",
     "src/local_elections_up/build/link_2021_lgd.py": "3bf3fe6e8c22c72034d0d2369c205ef8d13c7d4f0d14c1fec68a632a464d62eb",
-    "src/local_elections_up/build/link_elections.py": "5bdb536c52c7f4a704a92cdd06c79542b3e891831988c447ca35f59d093f1485",
+    "src/local_elections_up/build/link_elections.py": "5ae44eddf778ac90b8c0b5654262aaa440fc5d9d5f76195adb3b3880ebcb9982",
     "src/local_elections_up/build/link_historical_lgd.py": "b8c85dd097d6bdb51763ebd3b9780b992dc0df01f8206d20779fdc16de6303d7",
     "src/local_elections_up/build/office_ballia.py": "f6f2fcc21da37ef433c93b1db63a689aacc818007f752920204bb4a789d3923a",
     "src/local_elections_up/build/office_provenance.py": "c1037c357972489ccc55e320bac07621c2813f41c0cdd2d8495422b1852a61f0",
     "src/local_elections_up/build/prepare_gp_sources.py": "a35d3c37917d60e450507c31dee265071ca34553ac5215b17834a618c781d42c",
     "src/local_elections_up/build/prepare_weaver.py": "aedc8efa929c0766d4fb3c479a650972f5d913cbe5e8029534f788e86ca7a90b",
-    "src/local_elections_up/build/release.py": "738951c3c89963000f40f1b6ada9dbeb2038e9fc0bedc5cf49ed1e4d77926d9c",
+    "src/local_elections_up/build/release.py": "9436f4b6bb92f07da6f31224106a7cefb838163d6eda42987b3e94f9175527e6",
     "src/local_elections_up/build/standardize_gp.py": "2ec4be9d2fb59dbb50a5a23acb46427980e79cbb38b925c6f792352581b0ccac",
     "src/local_elections_up/build/standardize_offices.py": "ba3dc1e0ba8abd71c34a4e07661d32e972fb20a99eaf529c17a058db42392dd4",
     "src/local_elections_up/fields.py": "8e572d4e55537b2e47e836cd1622d74fd773ae3744a0894bfd9b055574689754",
@@ -1188,12 +1188,13 @@
     "src/local_elections_up/parse/parse_sec_urban_coverage.py": "1b9d63bd67ff05e53e250fba23e7cc4a205c96fa19eceda1eaac58f395a339e9",
     "src/local_elections_up/parse/parse_sec_urban_member_lists_2012.py": "fca7645e8085a8829042136623838f0be43b46db01d67e6fa0bfae5e3a2676e2",
     "src/local_elections_up/parse/parse_sec_urban_results_2006.py": "886796633599c29958fee76bebd28a226c9794a030484cca44c416b41c77568f",
+    "src/local_elections_up/parse/parse_urban_council_sources.py": "e10581c0325a58233be4579838ebeeec02fdd4dfc1f450e2c443df0c36499f42",
     "src/local_elections_up/parse/reconcile_sec_urban_sources.py": "cf7686050ce2d207434593d6d8ab8e370e0ca2b112d8fee2ab815809dbdef3fe",
     "src/local_elections_up/parse/standardize_sec_samiti_2010.py": "dc0b78aaade763bf5c1b290e704f983694281f2da3e28b8fb7cdaf8a16dfd17d",
     "src/local_elections_up/paths.py": "06bf1c8fe95a2ff640b3935bd6600da59d7d805daae7db988bea231258bf34ca"
   },
   "environment_sha256": {
-    "uv.lock": "46745b11b4232661b84a3a420afe745b6b2fe13d7235922b8617bb72d66b7569"
+    "uv.lock": "f64e61a04dddae3edcdc3ce1106a36c05970623e39da69dabbc657e6b5688a45"
   },
   "grain_policy": "Source records, candidates, linked records and unique seats are distinct units.",
   "files": [
@@ -37228,7 +37229,7 @@
     {
       "dataset_id": "linkage/gp_adjacent_links",
       "path": "linkage/gp_adjacent_links.parquet",
-      "sha256": "9f2cb8d34b08ac35c99fd0e5c7af2275de604f6b366037bde87849c03047a9c0",
+      "sha256": "d06a5d3a129bd7b4f46a42afc844583d731e1444e60438d16a0422b11671782a",
       "rows": 128687,
       "columns": [
         {
@@ -37289,7 +37290,7 @@
     {
       "dataset_id": "linkage/gp_four_election_links",
       "path": "linkage/gp_four_election_links.parquet",
-      "sha256": "18687e8f1144464a53bf4cf64b23f3e18f42170b1593f1f80d487627bab3ea84",
+      "sha256": "ec169cbf2c453be591369f8e99a1ab26f4379dcd00a9a9ac2ae4b24b631b9521",
       "rows": 29734,
       "columns": [
         {
@@ -37322,7 +37323,7 @@
     {
       "dataset_id": "linkage/gp_head_election_records",
       "path": "linkage/gp_head_election_records.parquet",
-      "sha256": "4d8652a1947a5d5b687ef10acaf8a45ce371f22e59a92f62bb8ef7f93bf3c195",
+      "sha256": "bb8a0f22e7e8fd54592e158cca55dee2f8e2926f74473a4fd6687b5207442773",
       "rows": 212525,
       "columns": [
         {
@@ -37630,7 +37631,7 @@
     {
       "dataset_id": "linkage/gp_link_candidates",
       "path": "linkage/gp_link_candidates.parquet",
-      "sha256": "27b31f8987df29eac2f24daeb5942671706b4e379fa7680b3f6a19c95f9395be",
+      "sha256": "cb62665a0ac6896484f6d1f891b5676bacf14cfad28e7c7a641defc0a25fc644",
       "rows": 129752,
       "columns": [
         {
@@ -37691,7 +37692,7 @@
     {
       "dataset_id": "linkage/gp_panel_2005_2010",
       "path": "linkage/gp_panel_2005_2010.parquet",
-      "sha256": "53f3768a700ebe2191d0a0163109751d8afeadac8b1e8afe837e3838d8bd0d10",
+      "sha256": "52466b1eca13bfb9fec8c1070d438b154622465abe47c9c224ee253bf0c442e9",
       "rows": 42622,
       "columns": [
         {
@@ -37803,6 +37804,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2005",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2005",
           "type": "int8"
         },
@@ -37812,6 +37817,10 @@
         },
         {
           "name": "reserved_caste_2005",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2005",
           "type": "string"
         },
         {
@@ -37947,6 +37956,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2010",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2010",
           "type": "int8"
         },
@@ -37956,6 +37969,10 @@
         },
         {
           "name": "reserved_caste_2010",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2010",
           "type": "string"
         }
       ],
@@ -37970,7 +37987,7 @@
     {
       "dataset_id": "linkage/gp_panel_2005_2010_2015_2021",
       "path": "linkage/gp_panel_2005_2010_2015_2021.parquet",
-      "sha256": "8346f9426f1d5eb9a4a208fc37bf79337fb4aee707a34571c032d9b5b65d6eda",
+      "sha256": "31bd3d6a5c93c95099b503413d1137f43799243bbb45cc6d048054b79d1b390a",
       "rows": 29734,
       "columns": [
         {
@@ -38090,6 +38107,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2005",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2005",
           "type": "int8"
         },
@@ -38099,6 +38120,10 @@
         },
         {
           "name": "reserved_caste_2005",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2005",
           "type": "string"
         },
         {
@@ -38234,6 +38259,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2010",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2010",
           "type": "int8"
         },
@@ -38243,6 +38272,10 @@
         },
         {
           "name": "reserved_caste_2010",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2010",
           "type": "string"
         },
         {
@@ -38350,6 +38383,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2015",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2015",
           "type": "int8"
         },
@@ -38359,6 +38396,10 @@
         },
         {
           "name": "reserved_caste_2015",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2015",
           "type": "string"
         },
         {
@@ -38474,6 +38515,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2021",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2021",
           "type": "int8"
         },
@@ -38483,6 +38528,10 @@
         },
         {
           "name": "reserved_caste_2021",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2021",
           "type": "string"
         }
       ],
@@ -38499,7 +38548,7 @@
     {
       "dataset_id": "linkage/gp_panel_2010_2015",
       "path": "linkage/gp_panel_2010_2015.parquet",
-      "sha256": "262cea7c064237a0ad452f7cd1ffa9967acb4857ab19ac37d668560954e2e92a",
+      "sha256": "5d5c4969069526ef7a4f9fdf1ddd1a61884378c35f365ef97e76a4a9b934c126",
       "rows": 39551,
       "columns": [
         {
@@ -38643,6 +38692,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2010",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2010",
           "type": "int8"
         },
@@ -38652,6 +38705,10 @@
         },
         {
           "name": "reserved_caste_2010",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2010",
           "type": "string"
         },
         {
@@ -38759,6 +38816,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2015",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2015",
           "type": "int8"
         },
@@ -38768,6 +38829,10 @@
         },
         {
           "name": "reserved_caste_2015",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2015",
           "type": "string"
         }
       ],
@@ -38782,7 +38847,7 @@
     {
       "dataset_id": "linkage/gp_panel_2015_2021",
       "path": "linkage/gp_panel_2015_2021.parquet",
-      "sha256": "b6e4e5e18f741d55aea39b542232608f85c5b2a188568865d877effe35fc9388",
+      "sha256": "9872a9ca1f7b72afd5fcaefd4f92aec30894ff88d98d6bcf19db8458c167bad0",
       "rows": 46514,
       "columns": [
         {
@@ -38898,6 +38963,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2015",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2015",
           "type": "int8"
         },
@@ -38907,6 +38976,10 @@
         },
         {
           "name": "reserved_caste_2015",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2015",
           "type": "string"
         },
         {
@@ -39022,6 +39095,10 @@
           "type": "string"
         },
         {
+          "name": "district_name_canonical_2021",
+          "type": "string"
+        },
+        {
           "name": "reserved_woman_2021",
           "type": "int8"
         },
@@ -39031,6 +39108,10 @@
         },
         {
           "name": "reserved_caste_2021",
+          "type": "string"
+        },
+        {
+          "name": "block_name_canonical_2021",
           "type": "string"
         }
       ],
