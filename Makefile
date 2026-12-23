@@ -65,3 +65,8 @@ winner-lists-2015:
 
 verify-2015:
 	$(PY) -m local_elections_up.parse.convert_winner_lists_2015 --check
+
+.PHONY: year-first
+OUT ?= dist/year-first
+year-first:
+	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .
