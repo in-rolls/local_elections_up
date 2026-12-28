@@ -86,18 +86,10 @@ def reserved_woman(value):
 def standardize_wave(year, directory, overrides, aliases, blocks):
     data = pd.read_parquet(directory / SOURCE_FILES[year])
     data["source_row_number"] = range(1, len(data) + 1)
-    data["winner_markers_conflict"] = False
     if year == 2021:
-        data["winner_markers_conflict"] = (
-            data["result"]
-            .eq("विजेता")
-            .groupby(
-                [data[c] for c in ("district_name", "block_name", "gp")], dropna=False
-            )
-            .transform("sum")
-            .gt(1)
-        )
         data = data.loc[data.result.eq("विजेता")].copy()
+    else:
+        data["winner_markers_conflict"] = False
     require(len(data) == EXPECTED_ROWS[year], f"Unexpected GP record grain for {year}")
     old = year <= 2010
     mapping = {

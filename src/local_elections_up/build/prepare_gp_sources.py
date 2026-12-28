@@ -7,6 +7,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
+import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from local_elections_up import paths
@@ -36,6 +38,24 @@ def published_names(columns, output):
     person = "candidate" if "candidates" in output else "winner"
     names = SOURCE_NAMES | {"sex": f"{person}_woman_raw"}
     return [names.get(c, c) for c in columns]
+
+
+def flag_candidate_conflicts(table):
+    # The pinned enrichment repeats the first marked name across a contest.
+    keys = ["district_name", "block_name", "gp"]
+    data = table.select([*keys, "result"]).to_pandas()
+    marked = data.result.eq("विजेता")
+    conflict = pa.array(
+        marked.groupby([data[c] for c in keys], dropna=False).transform("sum").gt(1)
+    )
+    for name in ("elected_sarpanch_name", "elected_sarpanch_name_eng"):
+        field = table.schema.field(name)
+        table = table.set_column(
+            table.schema.get_field_index(name),
+            field,
+            pc.if_else(conflict, pa.scalar(None, type=field.type), table[name]),
+        )
+    return table.append_column("winner_markers_conflict", conflict)
 
 
 def prepare(root=ROOT):
@@ -75,6 +95,8 @@ def prepare(root=ROOT):
             table = table.rename_columns(
                 published_names(table.column_names, spec["output"])
             )
+            if spec["output"] == "gp_head_candidates_2021.parquet":
+                table = flag_candidate_conflicts(table)
             pq.write_table(table, staging / spec["output"], compression="zstd")
         for name in preserved:
             if (output / name).is_file():
