@@ -24,8 +24,8 @@ BUILD = DATA / "build/release"
 RELEASE = DATA / "release"
 METADATA = ("MANIFEST.json", "CATALOG.md", "DICTIONARY.md")
 RURAL = ("gram_panchayat_", "panchayat_samiti_", "zilla_parishad_")
-# The SEC GP-head winner lists and 2021 candidates, as received apart from
-# contact fields. The office build's GP-head observations are published too:
+# GP lists omit contact fields and mask disputed carried winner names in 2021.
+# The office build's GP-head observations are published too:
 # each representation holds values the other lacks (English labels here;
 # per-row source hashes and decoded reservations there).
 GP_TABLES = {

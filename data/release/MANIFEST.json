@@ -2,7 +2,7 @@
   "schema_version": 3,
   "release": "v3.1",
   "layout": "One folder per election cycle holds that election's source tables; linkage/ holds cross-election links and harmonized records derived from them.",
-  "code_revision": "05209a52b48d0726c00450bc94d6079cfddbf4ed",
+  "code_revision": "ab6a75b9e38b61fb54847e2e23c22079e68d11d7",
   "source_registry_sha256": "a6abbdb8880aa4aaffe4f2fd607247f3207640024f836edeffdcd49732ebd78f",
   "input_registries_sha256": {
     "office_sources.json": "a6abbdb8880aa4aaffe4f2fd607247f3207640024f836edeffdcd49732ebd78f",
@@ -1151,10 +1151,10 @@
     "src/local_elections_up/build/link_historical_lgd.py": "b8c85dd097d6bdb51763ebd3b9780b992dc0df01f8206d20779fdc16de6303d7",
     "src/local_elections_up/build/office_ballia.py": "f6f2fcc21da37ef433c93b1db63a689aacc818007f752920204bb4a789d3923a",
     "src/local_elections_up/build/office_provenance.py": "c1037c357972489ccc55e320bac07621c2813f41c0cdd2d8495422b1852a61f0",
-    "src/local_elections_up/build/prepare_gp_sources.py": "a35d3c37917d60e450507c31dee265071ca34553ac5215b17834a618c781d42c",
+    "src/local_elections_up/build/prepare_gp_sources.py": "ab7ab556c30e4b0cbadc41576cc21154689fd9a9968f533dcc4cdb3d65e31738",
     "src/local_elections_up/build/prepare_weaver.py": "aedc8efa929c0766d4fb3c479a650972f5d913cbe5e8029534f788e86ca7a90b",
-    "src/local_elections_up/build/release.py": "9436f4b6bb92f07da6f31224106a7cefb838163d6eda42987b3e94f9175527e6",
-    "src/local_elections_up/build/standardize_gp.py": "2ec4be9d2fb59dbb50a5a23acb46427980e79cbb38b925c6f792352581b0ccac",
+    "src/local_elections_up/build/release.py": "593f6ce291951b0148b80a43153930cf80e3229f74ba6925405755316a48f0bb",
+    "src/local_elections_up/build/standardize_gp.py": "5ebce619896f8e72cbc2d7410c28f17f35ee9842631c9d5f068b759b8241e9fb",
     "src/local_elections_up/build/standardize_offices.py": "ba3dc1e0ba8abd71c34a4e07661d32e972fb20a99eaf529c17a058db42392dd4",
     "src/local_elections_up/fields.py": "8e572d4e55537b2e47e836cd1622d74fd773ae3744a0894bfd9b055574689754",
     "src/local_elections_up/parse/__init__.py": "ff049e1979755010aec63809c59ff453312b71783372e7fc07b10d56276eb19c",
@@ -1194,7 +1194,7 @@
     "src/local_elections_up/paths.py": "06bf1c8fe95a2ff640b3935bd6600da59d7d805daae7db988bea231258bf34ca"
   },
   "environment_sha256": {
-    "uv.lock": "f64e61a04dddae3edcdc3ce1106a36c05970623e39da69dabbc657e6b5688a45"
+    "uv.lock": "2e4f4ff3c3fc1a2038c05b2b443c22d72600380c7f3cca93fd9239ee83ba5944"
   },
   "grain_policy": "Source records, candidates, linked records and unique seats are distinct units.",
   "files": [
@@ -31281,7 +31281,7 @@
     {
       "dataset_id": "2021/gram_panchayat_head_candidate_record",
       "path": "2021/gram_panchayat_head_candidate_record.parquet",
-      "sha256": "e99f39003b67eb76b1fab7102e2db774a102989e550d40bd9db29ac06f5f04e4",
+      "sha256": "5d478b52b330f7e0483d5553140132d93e29fb085b78c72ca2cbb6a4b00cadea",
       "rows": 373096,
       "columns": [
         {
@@ -31391,6 +31391,10 @@
         {
           "name": "husband_spouse_name_eng",
           "type": "string"
+        },
+        {
+          "name": "winner_markers_conflict",
+          "type": "bool"
         }
       ],
       "validation_tier": "contract_checked",

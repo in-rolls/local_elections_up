@@ -7584,6 +7584,7 @@ one candidate. Key: id.
 | `block_name_eng` | `string` | English transliteration or reviewed label; source text is retained. |
 | `elected_sarpanch_name_eng` | `string` | English transliteration or reviewed label; source text is retained. |
 | `husband_spouse_name_eng` | `string` | English transliteration or reviewed label; source text is retained. |
+| `winner_markers_conflict` | `bool` | More than one candidate carries a winner marker under the same 2021 source seat key. |
 
 ## 2021/gram_panchayat_head_declared_winner
 
