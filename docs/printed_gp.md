@@ -1,0 +1,78 @@
+# Reading GP head results from the 2005 and 2010 PDFs
+
+A Gram Panchayat (GP) can have a local code that differs from its position
+in a block. In [gpp_1101.pdf](../data/raw/2010/pradhan/gpp_1101.pdf),
+page 34, serial 780 has code **45**. The sequence skips 37 and 42, so counting
+rows gives **43**. The earlier CSV retained 45. Commit
+[4c672b3](https://github.com/in-rolls/local_elections_up/commit/4c672b3)
+replaced codes with consecutive positions. The 2005 serial discrepancies
+already occur in the earliest CSV examined. Their precise origin remains open.
+
+Seat reservation is a separate field. In
+[gpp_1102.pdf](../data/raw/2010/pradhan/gpp_1102.pdf), page 4, serial 93,
+महिला (woman) is the GP name. The seat says अनारक्षित (unreserved).
+A search across the row would get the flag wrong. Conversely, the
+[2005 book](../data/raw/2005/g_pradhan.pdf) on page 42 lists serials 71
+and 73 as अनुसूचित जाति - महिला (Scheduled Caste, woman). Both release
+flags are zero. Long names can also run into the seat column.
+
+## Reproduce the comparison
+
+Install Poppler with pdftotext on PATH. This run used 26.03.0.
+From the repository root, use a fresh output directory.
+
+```sh
+make sync
+.venv/bin/python -m unittest discover -s tests -p test_printed_gp.py
+make printed-gp
+make check-printed-gp
+```
+
+For another run, pass the same fresh `PRINTED_OUT=path/to/run` to both
+make targets. The first reads [73 PDFs and two CSVs](../data/manual/catalogs/printed_gp.sha256)
+and verifies their hashes. A sparse checkout reads missing files from Git
+at HEAD, which may fetch blobs. The second checks the pinned release hash,
+requires a one-to-one match on election key, year and source row, and
+compares the resulting CSV byte for byte with the [review list](printed_gp_flags.csv).
+A changed release requires a new comparison.
+
+## What to use
+
+The default output directory is `data/extracted/printed_gp/`.
+The published tables stay unchanged.
+
+* `printed.parquet` contains 51,955 rows in 2005 and 51,899 in 2010.
+  Identify a printed row by PDF, one-based page and serial. The parser
+  reads the seat at its column boundary using a [fixed vocabulary](../data/manual/catalogs/printed_gp_labels.json).
+  It recovered 300 labels from individual character positions when word
+  boundaries failed. Twelve labels in 2005 and 17 in 2010 remain unknown.
+  The encoded name is PDF text, unsuitable for direct name matching.
+* `links.parquet` preserves all 103,733 CSV records. Join on
+  `election_gp_key` within these two years with a one-to-one check.
+  The one-based CSV row supplies the key. Keep stored and printed numbers
+  separate. Read the category together with `printed_reserved_woman` since
+  an SC, ST or OBC seat can also be reserved for women.
+* `summary.json` records hashes, Poppler version and counts by method.
+  `flags.csv` contains differences where both flags are known.
+
+| Link status | 2005 | 2010 | Evidence |
+|---|---:|---:|---|
+| aligned | 49,027 | 47,039 | Page counts, position, serial and code agree |
+| combined | 0 | 2,041 | Page counts and position agree and the original combined field confirms both printed numbers |
+| reviewed | 26 | 17 | A [manual mapping](../data/manual/catalogs/printed_gp_review.csv) identifies the serial and checks the code and flag |
+| review | 2,819 | 2,764 | Link withheld, printed fields left blank |
+
+The 2010 CSV counts pages from zero. The parser adds one and checks
+the combined field for conflicting numbers even on aligned links.
+No two links can use the same printed row. The 43 manual mappings
+include 42 number discrepancies and two flag discrepancies, with one
+overlap (2005, page 723, serial 637). They served to develop the rules
+and cannot measure accuracy on new cases.
+
+Of 98,150 links, 745 lack a release flag. Among 97,405 comparable flags,
+88 change from zero to one and 31 from one to zero. Of these 119 differences,
+118 are in 2005. Five PDF rows were visually checked against the release
+(2005 pages 42 serials 71 and 73, 723 serial 637, 901 serial 335,
+and 2010 page 4 serial 93 above). The remaining 114 need review.
+Matching numbers can still conceal an incorrect identity. The comparison
+cannot estimate an error rate for the unlinked records.

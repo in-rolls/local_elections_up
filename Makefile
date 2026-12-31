@@ -70,3 +70,13 @@ verify-2015:
 OUT ?= dist/year-first
 year-first:
 	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .
+
+.PHONY: printed-gp
+PRINTED_OUT ?= data/extracted/printed_gp
+printed-gp:
+	$(PY) -m local_elections_up.parse.printed_gp --output "$(PRINTED_OUT)"
+
+.PHONY: check-printed-gp
+check-printed-gp:
+	$(PY) -m local_elections_up.parse.compare_printed_gp "$(PRINTED_OUT)/links.parquet" > "$(PRINTED_OUT)/flags.csv"
+	cmp docs/printed_gp_flags.csv "$(PRINTED_OUT)/flags.csv"
