@@ -1,8 +1,6 @@
 """Extract UP GP seat categories and numbers independently of the legacy CSVs."""
 
 import argparse
-import csv
-import hashlib
 import io
 import json
 import re
@@ -13,14 +11,18 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pdfplumber
-import pyarrow as pa
-import pyarrow.parquet as pq
 
 from local_elections_up import paths
+from local_elections_up.parse.gp_files import (
+    CATALOG,
+    digest,
+    digits,
+    publish,
+    read_source,
+)
 
 # The PDFs embed custom fonts without Unicode maps. These are the Poppler
 # text-layer tokens for the seat column only, verified against rendered pages.
-CATALOG = paths.ROOT / "data/manual/catalogs"
 LABELS = json.loads((CATALOG / "printed_gp_labels.json").read_text())
 
 
@@ -48,22 +50,6 @@ def glyph_cells(chars, year, y):
     if len(candidates) == 1:
         return candidates[0]
     return cell(start, split), cell(split, end)
-
-
-def read_source(root, path, expected):
-    file = root / path
-    data = (
-        file.read_bytes()
-        if file.is_file()
-        else subprocess.check_output(["git", "-C", root, "show", "HEAD:" + path])
-    )
-    if hashlib.sha256(data).hexdigest() != expected:
-        raise ValueError(f"Source hash changed: {path}")
-    return data
-
-
-def digits(text):
-    return int(text) if re.fullmatch("[0-9]+", text) else None
 
 
 def page_rows(page, year, glyphs):
@@ -138,166 +124,33 @@ def pdf_rows(data, path, year):
             raise ValueError(f"No PDF pages: {path}")
 
 
-def extract(root):
-    sources = (root / "data/manual/catalogs/printed_gp.sha256").read_text().splitlines()
-    printed = []
-    legacy = []
-    for line in sources:
-        sha, path = line.split()
-        year = int(path.split("/")[2])
-        data = read_source(root, path, sha)
-        if path.endswith(".pdf"):
-            printed.extend(pdf_rows(data, path, year))
-        else:
-            for i, row in enumerate(
-                csv.DictReader(io.StringIO(data.decode("utf-8-sig"))), 1
-            ):
-                legacy.append(
-                    dict(
-                        year=year,
-                        row=i,
-                        pdf=row.get("original_filename", "g_pradhan.pdf"),
-                        page=int(row["page"]) + (year == 2010),
-                        order=digits(row["order"]),
-                        stored_serial=digits(row["sr_no"]),
-                        stored_code=digits(row["gp_code"]),
-                        combined=row.get("sr_gp_combo", ""),
-                    )
-                )
-    return printed, legacy
-
-
-def link(printed, legacy, review):
-    """Keep printed locations separate from the one-based legacy row ID."""
-    groups = defaultdict(list)
-    originals = defaultdict(list)
-    for p in printed:
-        groups[p["pdf"], p["page"]].append(p)
-    for r in legacy:
-        originals[r["pdf"], r["page"]].append(r)
-    candidates = {}
-    for key, rows in originals.items():
-        page = groups[key]
-        by_serial = {p["serial"]: p for p in page}
-        if len(by_serial) != len(page):
-            raise ValueError(f"Ambiguous printed serial on {key}")
-        ordered = sorted(rows, key=lambda r: r["order"])
-        balanced = len(page) == len(rows) and len({r["order"] for r in rows}) == len(
-            rows
-        )
-        for i, r in enumerate(ordered):
-            rid = r["year"], r["row"]
-            if rid in review:
-                item = review[rid]
-                p = by_serial[int(item["serial"])]
-                if (
-                    item["pdf"] != key[0]
-                    or int(item["page"]) != key[1]
-                    or int(item["code"]) != p["code"]
-                    or int(item["reserved_woman"]) != p["reserved_woman"]
-                ):
-                    raise ValueError(f"Reviewed source changed for {rid}")
-                candidates[rid] = (p, "reviewed")
-                continue
-            if not balanced:
-                continue
-            p = page[i]
-            if (
-                p["reserved_woman"] is None
-                or not p["name_encoded"]
-                or p["code"] is None
-            ):
-                continue
-            same = (r["stored_serial"], r["stored_code"]) == (p["serial"], p["code"])
-            if r["year"] == 2010:
-                tokens = r["combined"].split()
-                if not tokens or digits(tokens[0]) != p["serial"]:
-                    continue
-                second = digits(tokens[1]) if len(tokens) > 1 else None
-                if second is not None and second != p["code"]:
-                    continue
-                if not same and second != p["code"]:
-                    continue
-            elif not same:
-                continue
-            candidates[rid] = (p, "aligned" if same else "combined")
-    used = Counter((p["pdf"], p["page"], p["serial"]) for p, _ in candidates.values())
-    output = []
-    for r in legacy:
-        rid = r["year"], r["row"]
-        p, status = candidates.get(rid, ({}, "review"))
-        if p and used[p["pdf"], p["page"], p["serial"]] != 1:
-            if status == "reviewed":
-                raise ValueError(f"Duplicate reviewed target for {rid}")
-            p, status = {}, "review"
-        output.append(
-            dict(
-                election_year=r["year"],
-                source_row_number=r["row"],
-                election_gp_key=f"up{r['year']}__row{r['row']}",
-                pdf=r["pdf"],
-                page=r["page"],
-                stored_serial=r["stored_serial"],
-                stored_code=r["stored_code"],
-                printed_serial=p.get("serial"),
-                printed_code=p.get("code"),
-                printed_category=p.get("category"),
-                printed_reserved_woman=p.get("reserved_woman"),
-                status=status,
-            )
-        )
-    if not review.keys() <= candidates.keys():
-        raise ValueError("Missing reviewed record")
-    return output
-
-
 def build(output):
     if output.exists():
         raise FileExistsError(f"Choose a fresh destination: {output}")
-    printed, legacy = extract(paths.ROOT)
-    with (CATALOG / "printed_gp_review.csv").open() as f:
-        entries = list(csv.DictReader(f))
-    review = {(int(t["year"]), int(t["row"])): t for t in entries}
-    if len(review) != len(entries):
-        raise ValueError("Duplicate review")
-    links = link(printed, legacy, review)
-    if Counter(r["year"] for r in legacy) != {2005: 51872, 2010: 51861}:
-        raise ValueError("Legacy input row count changed")
+    manifest = CATALOG / "printed_gp.sha256"
+    printed = []
+    for line in manifest.read_text().splitlines():
+        sha, path = line.split()
+        if not path.endswith(".pdf"):
+            raise ValueError(f"Expected PDF: {path}")
+        data = read_source(paths.ROOT, path, sha)
+        printed.extend(pdf_rows(data, path, int(path.split("/")[2])))
     if Counter(r["year"] for r in printed) != {2005: 51955, 2010: 51899}:
         raise ValueError("Unexpected PDF row count")
     summary = {
-        "inputs": hashlib.sha256(
-            (CATALOG / "printed_gp.sha256").read_bytes()
-        ).hexdigest(),
+        "inputs": digest(manifest),
+        "labels": digest(CATALOG / "printed_gp_labels.json"),
         "poppler": subprocess.run(
             ["pdftotext", "-v"], capture_output=True, text=True, check=True
         ).stderr.splitlines()[0],
     }
-    if len({r["election_gp_key"] for r in links}) != len(legacy):
-        raise ValueError("Duplicate election key")
     if any(r["district"] is None or r["code"] is None for r in printed):
         raise ValueError("Missing printed identifier")
     if len({(r["pdf"], r["page"], r["serial"]) for r in printed}) != len(printed):
         raise ValueError("Duplicate printed row")
-    for y in (2005, 2010):
-        summary[str(y)] = dict(
-            method=Counter(r["method"] for r in printed if r["year"] == y),
-            linkage=Counter(r["status"] for r in links if r["election_year"] == y),
-        )
-    output.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        stage = Path(tmp) / "gp"
-        stage.mkdir()
-        for name, records in [("printed", printed), ("links", links)]:
-            table = pa.Table.from_pylist(records)
-            file = stage / f"{name}.parquet"
-            pq.write_table(table, file, compression="zstd")
-            if not pq.read_table(file).equals(table):
-                raise ValueError(f"Failed round trip: {file}")
-            summary[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
-        (stage / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-        stage.rename(output)
-    print(json.dumps(summary, indent=2))
+    for year in (2005, 2010):
+        summary[str(year)] = Counter(r["method"] for r in printed if r["year"] == year)
+    publish(output, "printed.parquet", printed, summary)
 
 
 def main():

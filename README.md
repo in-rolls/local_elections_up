@@ -159,7 +159,7 @@ make check
 
 `make enrich-gp` reconstructs all four enriched preparations from pinned CSVs and saved transliterations into `data/extracted/gp_rebuilt/`. It compares every value and row position with the registered preparations, and writes an unresolved-transliteration list. It makes no API calls and does not replace registered inputs. The [enrichment registry](data/manual/catalogs/gp_enrichment.json) records source hashes, transliteration precedence, and historical ordering exceptions.
 
-For 2005 and 2010, `make printed-gp` reads the printed serials, local codes and seat reservations directly from the election PDFs. The [source comparison](docs/printed_gp.md) explains the gaps in local numbering and lists 119 flags that differ from the release. This separate build leaves the published tables unchanged.
+For 2005 and 2010, `make printed-gp` reads the printed serials, local codes and seat reservations directly from the election PDFs. Run `make match-printed-gp` separately to link the saved rows to CSV records. The [source comparison](docs/printed_gp.md) explains the gaps in local numbering and lists 119 flags that differ from the release. This separate build leaves the published tables unchanged.
 
 The Kruti Dev decoder is included as readable Python source with [attribution](THIRD_PARTY_NOTICES) and a [provenance receipt](data/manual/catalogs/shared_decoder.json).
 

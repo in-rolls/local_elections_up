@@ -72,11 +72,17 @@ year-first:
 	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .
 
 .PHONY: printed-gp
-PRINTED_OUT ?= data/extracted/printed_gp
+PRINTED_OUT ?= data/extracted/gp_pdf_rows
+MATCH_OUT ?= data/extracted/gp_pdf_links
 printed-gp:
 	$(PY) -m local_elections_up.parse.printed_gp --output "$(PRINTED_OUT)"
 
+.PHONY: match-printed-gp
+match-printed-gp:
+	$(PY) -m local_elections_up.parse.match_printed_gp --source "$(PRINTED_OUT)" --output "$(MATCH_OUT)"
+
 .PHONY: check-printed-gp
 check-printed-gp:
-	$(PY) -m local_elections_up.parse.compare_printed_gp "$(PRINTED_OUT)/links.parquet" > "$(PRINTED_OUT)/flags.csv"
-	cmp docs/printed_gp_flags.csv "$(PRINTED_OUT)/flags.csv"
+	$(PY) -m local_elections_up.parse.compare_printed_gp "$(MATCH_OUT)" > "$(MATCH_OUT)/flags.csv.tmp"
+	cmp docs/printed_gp_flags.csv "$(MATCH_OUT)/flags.csv.tmp"
+	mv "$(MATCH_OUT)/flags.csv.tmp" "$(MATCH_OUT)/flags.csv"

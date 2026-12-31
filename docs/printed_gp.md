@@ -25,20 +25,32 @@ From the repository root, use a fresh output directory.
 make sync
 .venv/bin/python -m unittest discover -s tests -p test_printed_gp.py
 make printed-gp
+make match-printed-gp
 make check-printed-gp
 ```
 
-For another run, pass the same fresh `PRINTED_OUT=path/to/run` to both
-make targets. The first reads [73 PDFs and two CSVs](../data/manual/catalogs/printed_gp.sha256)
-and verifies their hashes. A sparse checkout reads missing files from Git
-at HEAD, which may fetch blobs. The second checks the pinned release hash,
-requires a one-to-one match on election key, year and source row, and
-compares the resulting CSV byte for byte with the [review list](printed_gp_flags.csv).
-A changed release requires a new comparison.
+1. **Read the PDFs.** `make printed-gp` uses only the [73 PDFs](../data/manual/catalogs/printed_gp.sha256)
+   and the seat vocabulary. It writes `printed.parquet` and a summary in
+   `data/extracted/gp_pdf_rows/` (override with `PRINTED_OUT`). Stop here
+   for a transcription independent of historical records and manual links.
+2. **Match records.** `make match-printed-gp` verifies the saved table against
+   its summary, reads [two CSVs](../data/manual/catalogs/legacy_gp.sha256)
+   and the manual mappings, and writes `links.parquet` and a separate summary
+   in `data/extracted/gp_pdf_links/` (override with `MATCH_OUT`). To try a
+   different matching rule, reuse the same `PRINTED_OUT` and choose a fresh
+   `MATCH_OUT`. This step never opens a PDF.
+3. **Compare with the release.** `make check-printed-gp` uses the same
+   `MATCH_OUT`, verifies the links and pinned release hashes, and requires
+   a one-to-one match on election key, year and source row. It checks that
+   97,405 flags are comparable and compares the CSV byte for byte with the
+   [review list](printed_gp_flags.csv) before publishing `flags.csv`.
+   A new release or changed coverage requires review of that baseline.
+
+Each stage runs explicitly. A sparse checkout reads missing tracked inputs
+from Git at HEAD, which may fetch blobs. Saved stage outputs must exist locally.
 
 ## What to use
 
-The default output directory is `data/extracted/printed_gp/`.
 The published tables stay unchanged.
 
 * `printed.parquet` contains 51,955 rows in 2005 and 51,899 in 2010.
@@ -62,6 +74,7 @@ The published tables stay unchanged.
 | reviewed | 26 | 17 | A [manual mapping](../data/manual/catalogs/printed_gp_review.csv) identifies the serial and checks the code and flag |
 | review | 2,819 | 2,764 | Link withheld, printed fields left blank |
 
+Automatic matching requires a complete, unique order within the page.
 The 2010 CSV counts pages from zero. The parser adds one and checks
 the combined field for conflicting numbers even on aligned links.
 No two links can use the same printed row. The 43 manual mappings

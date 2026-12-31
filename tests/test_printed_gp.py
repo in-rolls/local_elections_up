@@ -3,7 +3,8 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from local_elections_up.parse.printed_gp import LABELS, link, page_rows
+from local_elections_up.parse.match_printed_gp import link
+from local_elections_up.parse.printed_gp import LABELS, page_rows
 
 
 def record():
@@ -97,3 +98,69 @@ class PrintedGPTest(unittest.TestCase):
     def test_2005_shift_cannot_be_fixed_by_position(self):
         old = dict(record(), year=2005)
         self.assertEqual(link([target()], [old], {})[0]["status"], "review")
+
+    def test_missing_page_order_is_not_evidence(self):
+        row = dict(record(), order=None)
+        self.assertEqual(link([target()], [row], {})[0]["status"], "review")
+
+    def test_cannot_drop_an_agreement_from_the_denominator(self):
+        import pandas as pd
+
+        from local_elections_up.parse.compare_printed_gp import KEY, differences
+
+        links = pd.DataFrame(link([target()], [record()], {}))
+        release = links[KEY].assign(reserved_woman=0)
+        links["printed_reserved_woman"] = None
+        with self.assertRaisesRegex(ValueError, "status"):
+            differences(links, release)
+
+    def test_withheld_flag_cannot_enter_comparison(self):
+        import pandas as pd
+
+        from local_elections_up.parse.compare_printed_gp import KEY, differences
+
+        links = pd.DataFrame(link([target()], [record()], {}))
+        release = links[KEY].assign(reserved_woman=1)
+        links.loc[0, "status"] = "review"
+        with self.assertRaisesRegex(ValueError, "status"):
+            differences(links, release)
+
+    def test_comparison_counts_agreements_and_rejects_lost_links(self):
+        import pandas as pd
+
+        from local_elections_up.parse.compare_printed_gp import KEY, differences
+
+        links = pd.DataFrame(link([target()], [record()], {}))
+        release = links[KEY].assign(reserved_woman=0)
+        self.assertTrue(differences(links, release, expected_count=1).empty)
+        withheld = pd.DataFrame(link([], [record()], {}))
+        with self.assertRaisesRegex(ValueError, "comparison count"):
+            differences(withheld, release, expected_count=1)
+        with self.assertRaisesRegex(ValueError, "different source rows"):
+            differences(links, release.assign(source_row_number=2))
+
+    def test_corrupt_saved_rows_fail_before_matching(self):
+        import tempfile
+        from pathlib import Path
+
+        from local_elections_up.parse.match_printed_gp import build
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            (source / "summary.json").write_text('{"printed.parquet":"invalid"}')
+            (source / "printed.parquet").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Source hash changed"):
+                build(source, source / "matches")
+            self.assertFalse((source / "matches").exists())
+
+    def test_missing_saved_rows_never_fall_back_to_git(self):
+        import tempfile
+        from pathlib import Path
+
+        from local_elections_up.parse.gp_files import read_saved
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            (source / "summary.json").write_text('{"printed.parquet":"invalid"}')
+            with self.assertRaises(FileNotFoundError):
+                read_saved(source, "printed.parquet")
